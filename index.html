@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Origins — Knowledge Graph</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@300;400;500;700&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">TECH · ORIGINS</div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#EF9F27"></div>Computing</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#60a5fa"></div>Networking</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div>Mathematics</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f472b6"></div>Software</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div>AI</div>
+  </div>
+  <div class="hint">click any node to explore · drag to rearrange · scroll to zoom</div>
+</div>
+
+<div id="graph-container">
+  <svg id="graph"></svg>
+</div>
+
+<div class="search-box">
+  <input type="text" id="search" placeholder="search nodes..." oninput="filterNodes(this.value)">
+</div>
+
+<div class="node-count" id="node-count"></div>
+
+<div class="controls">
+  <button class="ctrl-btn" onclick="zoomIn()" title="zoom in">+</button>
+  <button class="ctrl-btn" onclick="zoomOut()" title="zoom out">−</button>
+  <button class="ctrl-btn" onclick="resetZoom()" title="reset">⟳</button>
+</div>
+
+<div class="year-filter">
+  <label>show up to</label>
+  <input type="range" id="year-slider" min="1800" max="2024" value="2024" step="1" oninput="filterByYear(this.value)">
+  <span id="year-display">2024</span>
+</div>
+
+<div class="panel" id="panel">
+  <div class="panel-header">
+    <button class="panel-close" onclick="closePanel()">✕</button>
+    <div class="panel-category" id="p-category"></div>
+    <div class="panel-year" id="p-year"></div>
+    <div class="panel-title" id="p-title"></div>
+    <div class="panel-subtitle" id="p-subtitle"></div>
+  </div>
+  <div class="panel-body" id="p-body"></div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+<script src="script.js"></script>
+</body>
+</html>
